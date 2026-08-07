@@ -1,5 +1,3 @@
-# Shadcn/ui in a Monorepo
-
 This guide shows how to set up shadcn/ui so a component can be added from an app like client, while the generated files are written into a shared package like ui.
 
 The goal is:
