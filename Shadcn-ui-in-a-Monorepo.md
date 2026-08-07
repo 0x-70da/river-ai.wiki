@@ -9,7 +9,7 @@ The goal is:
 
 This repo already uses this pattern in apps/client/components.json, packages/ui/components.json, packages/ui/package.json, packages/ui/tsconfig.json, and apps/client/tsconfig.json.
 
-## 1. Recommended Structure
+## 0. Recommended Structure
 
 Use a shared UI package for all shadcn components:
 
@@ -17,6 +17,24 @@ Use a shared UI package for all shadcn components:
 - packages/ui is the shared component package
 - shadcn generates components into packages/ui/src/components/ui
 - apps/client imports them through the package name, not by relative path
+
+## 1. Add dependancies and initial configuration
+
+```shell
+pnpm add shadcn class-variance-authority clsx tailwind-merge lucide-react tw-animate-css @base-ui/react
+
+```
+src/lib/utils.ts
+
+```ts
+import { clsx, type ClassValue } from "clsx";
+import { twMerge } from "tailwind-merge";
+
+export function cn(...inputs: ClassValue[]) {
+  return twMerge(clsx(inputs));
+}
+
+```
 
 ## 2. Configure components.json in Both Places
 
